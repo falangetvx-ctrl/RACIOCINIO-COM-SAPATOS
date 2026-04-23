@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Sapatos Lógicos Premium — Falange</title>
+<style>
+:root{
+  --paper:#f7f4ec;
+  --bg1:#d7eef0;
+  --bg2:#eef4f5;
+  --ink:#111;
+  --line:#1b1b1b;
+  --blue:#2962ff;
+  --red:#ef5350;
+  --brown:#ad6c30;
+  --cyan:#1da7c8;
+  --mint:#5fd0bb;
+  --boot:#d89a39;
+  --gold:#ffd54d;
+  --ok:#159957;
+  --bad:#c62828;
+  --violet:#8e44ad;
+  --shadow:0 14px 34px rgba(0,0,0,.18);
+  --radius:22px;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Arial, Helvetica, sans-serif;
+  color:var(--ink);
+  background:linear-gradient(180deg,var(--bg1),var(--bg2));
+}
+.app{
+  width:min(1180px,96vw);
+  margin:18px auto;
+  background:var(--paper);
+  border:4px solid var(--line);
+  border-radius:28px;
+  box-shadow:var(--shadow);
+  overflow:hidden;
+}
+.top{
+  background:linear-gradient(180deg,#26bfd5,#149bb1);
+  color:white;
+  border-bottom:4px solid var(--line);
+  padding:18px 16px;
+}
+.top h1{
+  margin:0;
+  text-align:center;
+  font-size:clamp(28px,4vw,46px);
+  color:#fff3a8;
+  text-shadow:2px 2px 0 #000;
+  letter-spacing:1px;
+}
+.top p{
+  margin:10px auto 0;
+  text-align:center;
+  max-width:900px;
+  font-weight:700;
+}
+.toolbar{
+  display:grid;
+  grid-template-columns:1fr 1fr 1fr auto auto auto;
+  gap:10px;
+  padding:14px;
+  border-bottom:3px solid var(--line);
+  background:#fff;
+}
+.toolbar input,.toolbar select,.toolbar button{
+  min-height:50px;
+  border:3px solid var(--line);
+  border-radius:15px;
+  padding:10px 12px;
+  font-size:15px;
+  font-weight:800;
+}
+.toolbar button{cursor:pointer}
+.btnGold{background:var(--gold)}
+.btnWhite{background:#fff}
+.btnGreen{background:#c7ffd7}
+.layout{
+  display:grid;
+  grid-template-columns:1.18fr .82fr;
+  gap:18px;
+  padding:18px;
+}
+.card{
+  background:#fff;
+  border:3px solid var(--line);
+  border-radius:20px;
+  padding:16px;
+  box-shadow:0 8px 20px rgba(0,0,0,.08);
+}
+h2{
+  margin:0 0 10px;
+  font-size:24px;
+}
+.meta{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-bottom:12px;
+}
+.pill{
+  border:2px solid var(--line);
+  border-radius:999px;
+  padding:8px 12px;
+  font-weight:900;
+  background:#f5f5f5;
+}
+.eqList{
+  display:grid;
+  gap:12px;
+}
+.eq{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:8px;
+  flex-wrap:wrap;
+  min-height:76px;
+  padding:10px;
+  border:2px dashed #888;
+  border-radius:18px;
+  background:#fcfcfc;
+  font-size:clamp(23px,3vw,37px);
+  font-weight:900;
+}
+.question{
+  margin-top:14px;
+  border:3px solid var(--line);
+  border-radius:20px;
+  background:#f0fbff;
+  padding:14px;
+}
+.questionLine{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:12px;
+  flex-wrap:wrap;
+  font-size:clamp(28px,4vw,50px);
+  font-weight:900;
+}
+.answerBox{
+  display:grid;
+  grid-template-columns:1fr auto auto;
+  gap:10px;
+  margin-top:12px;
+}
+.answerBox input,.answerBox button{
+  min-height:55px;
+  border:3px solid var(--line);
+  border-radius:15px;
+  font-size:18px;
+  font-weight:900;
+}
+.answerBox input{
+  padding:8px 12px;
+  text-align:center;
+}
+.answerBox button{
+  cursor:pointer;
+}
+.feedback{
+  min-height:30px;
+  margin-top:10px;
+  font-size:18px;
+  font-weight:900;
+}
+.ok{color:var(--ok)}
+.bad{color:var(--bad)}
+.sideGrid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:12px;
+}
+.shoeCard{
+  border:2px dashed #999;
+  border-radius:16px;
+  padding:12px;
+  text-align:center;
+  background:#fffef9;
+}
+.shoeName{
+  margin-top:8px;
+  font-size:14px;
+  font-weight:900;
+}
+.shoeValue{
+  margin-top:6px;
+  font-size:22px;
+  font-weight:900;
+  color:#666;
+}
+.note{
+  margin-top:12px;
+  padding:12px;
+  border:2px dashed #777;
+  border-radius:16px;
+  background:#fafafa;
+  line-height:1.45;
+  font-size:14px;
+}
+.phaseList{
+  display:grid;
+  gap:8px;
+  margin-top:12px;
+}
+.phaseBadge{
+  border:2px solid var(--line);
+  border-radius:14px;
+  padding:10px;
+  font-weight:900;
+  background:#fff;
+}
+.footer{
+  padding:12px 16px 18px;
+  text-align:center;
+  font-size:13px;
+  color:#444;
+}
+.sicon{width:84px;height:56px;display:inline-block;vertical-align:middle}
+.overlay{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.6);
+  display:none;
+  align-items:center;
+  justify-content:center;
+  padding:16px;
+  z-index:30;
+}
+.overlay.show{display:flex}
+.modal{
+  width:min(860px,96vw);
+  background:#fffef2;
+  border:4px solid var(--line);
+  border-radius:24px;
+  padding:18px;
+  box-shadow:var(--shadow);
+}
+.cert{
+  border:6px double #111;
+  border-radius:20px;
+  padding:24px;
+  text-align:center;
+  background:linear-gradient(180deg,#fffef3,#f5efcf);
+}
+.cert h3{
+  margin:0;
+  font-size:clamp(26px,4vw,40px);
+}
+.cert .big{
+  margin:14px 0;
+  font-size:clamp(24px,4vw,38px);
+  font-weight:900;
+  color:#0b7840;
+}
+.seal{
+  display:inline-block;
+  margin-top:12px;
+  border:3px solid var(--line);
+  border-radius:999px;
+  padding:12px 18px;
+  background:#caffdc;
+  font-weight:900;
+}
+.modalBtns{
+  display:flex;
+  justify-content:center;
+  gap:10px;
+  flex-wrap:wrap;
+  margin-top:14px;
+}
+.modalBtns button{
+  min-height:48px;
+  border:3px solid var(--line);
+  border-radius:14px;
+  padding:10px 16px;
+  font-weight:900;
+  cursor:pointer;
+}
+@media (max-width: 920px){
+  .layout{grid-template-columns:1fr}
+  .toolbar{grid-template-columns:1fr 1fr}
+  .answerBox{grid-template-columns:1fr 1fr}
+  .answerBox input{grid-column:1 / -1}
+}
+@media print{
+  body{background:#fff}
+  .toolbar,.footer,.modalBtns{display:none !important}
+  .app{display:none}
+  .overlay{position:static;background:none;display:block}
+  .modal{box-shadow:none;border:none;padding:0;width:100%}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="top">
+    <h1>👟 SAPATOS LÓGICOS PREMIUM — FALANGE</h1>
+    <p>Agora as fases ficam mais interligadas: em cada fase o aluno resolve apenas um tipo de operação, e todas as pistas levam diretamente à resposta por raciocínio lógico.</p>
+  </div>
+
+  <div class="toolbar">
+    <input id="nomeAluno" placeholder="Nome do aluno">
+    <input id="turmaAluno" placeholder="Turma">
+    <select id="faseSelect"></select>
+    <button class="btnGold" onclick="gerarNovaFase()">🔀 MISTURAR</button>
+    <button class="btnWhite" onclick="proximaFase()">➡️ PRÓXIMA FASE</button>
+    <button class="btnGreen" onclick="reiniciarResposta()">🧹 LIMPAR</button>
+  </div>
+
+  <div class="layout">
+    <section class="card">
+      <h2 id="faseTitulo">Fase</h2>
+      <div class="meta">
+        <div class="pill" id="operacaoPill">Operação</div>
+        <div class="pill" id="nivelPill">Nível</div>
+        <div class="pill" id="tentativasPill">Tentativas: 0</div>
+      </div>
+
+      <div class="eqList" id="equacoes"></div>
+
+      <div class="question">
+        <div class="questionLine" id="pergunta"></div>
+        <div class="answerBox">
+          <input type="number" id="resposta" placeholder="Digite a resposta">
+          <button class="btnGreen" onclick="conferir()">✅ CONFERIR</button>
+          <button class="btnWhite" onclick="dica()">💡 DICA</button>
+        </div>
+        <div class="feedback" id="feedback"></div>
+      </div>
+    </section>
+
+    <aside class="card">
+      <h2>Quadro dos sapatos</h2>
+      <div class="sideGrid" id="sapatos"></div>
+
+      <div class="note">
+        <strong>Modo premium:</strong> cada fase usa <strong>uma única operação principal</strong>. Não há conta misturada para o aluno fazer com expressão pronta. Ele observa as pistas, descobre um valor, substitui mentalmente e chega ao sapato pedido.
+      </div>
+
+      <div class="phaseList">
+        <div class="phaseBadge">Fase 1 — Adição</div>
+        <div class="phaseBadge">Fase 2 — Subtração</div>
+        <div class="phaseBadge">Fase 3 — Multiplicação</div>
+        <div class="phaseBadge">Fase 4 — Divisão</div>
+        <div class="phaseBadge">Fase 5 — Potência</div>
+        <div class="phaseBadge">Fase 6 — Raiz quadrada</div>
+      </div>
+    </aside>
+  </div>
+
+  <div class="footer">Falange • versão premium responsiva • certificado por fase</div>
+</div>
+
+<div class="overlay" id="certOverlay">
+  <div class="modal">
+    <div class="cert">
+      <h3>CERTIFICADO DE CONCLUSÃO</h3>
+      <p>Certificamos que</p>
+      <div class="big" id="certNome">Aluno(a)</div>
+      <p>da turma <strong id="certTurma">Turma</strong> resolveu corretamente a</p>
+      <div class="big" id="certFase">Fase</div>
+      <p id="certData"></p>
+      <div class="seal">✅ DESAFIO RESOLVIDO COM SUCESSO</div>
+    </div>
+    <div class="modalBtns">
+      <button class="btnGold" onclick="window.print()">🖨️ IMPRIMIR</button>
+      <button class="btnWhite" onclick="fecharCert()">FECHAR</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const sapatosBase = [
+  {id:'tenis', nome:'Tênis', draw:()=>svgSneaker('#2962ff')},
+  {id:'salto', nome:'Salto', draw:()=>svgHeel('#ef5350')},
+  {id:'social', nome:'Sapato social', draw:()=>svgOxford('#ad6c30')},
+  {id:'alpargata', nome:'Alpargata', draw:()=>svgEspadrille('#1da7c8')},
+  {id:'mocassim', nome:'Mocassim', draw:()=>svgLoafer('#5fd0bb')},
+  {id:'bota', nome:'Bota', draw:()=>svgBoot('#d89a39')}
+];
+
+const fases = [
+  {nome:'Fase 1 — Adição', op:'Adição', nivel:'Fácil', build:buildAdd},
+  {nome:'Fase 2 — Subtração', op:'Subtração', nivel:'Fácil / Médio', build:buildSub},
+  {nome:'Fase 3 — Multiplicação', op:'Multiplicação', nivel:'Médio', build:buildMul},
+  {nome:'Fase 4 — Divisão', op:'Divisão', nivel:'Médio', build:buildDiv},
+  {nome:'Fase 5 — Potência', op:'Potência', nivel:'Difícil', build:buildPow},
+  {nome:'Fase 6 — Raiz quadrada', op:'Raiz quadrada', nivel:'Difícil', build:buildRoot}
+];
+
+let faseAtual = 0;
+let puzzle = null;
+let tentativas = 0;
+
+function init(){
+  const sel = document.getElementById('faseSelect');
+  sel.innerHTML = fases.map((f,i)=>`<option value="${i}">${f.nome}</option>`).join('');
+  sel.addEventListener('change', e => carregar(+e.target.value));
+  carregar(0);
+}
+
+function carregar(i){
+  faseAtual = i;
+  tentativas = 0;
+  document.getElementById('resposta').value = '';
+  document.getElementById('feedback').textContent = '';
+  document.getElementById('feedback').className = 'feedback';
+  puzzle = fases[i].build();
+  render();
+}
+
+function gerarNovaFase(){
+  carregar(faseAtual);
+}
+
+function proximaFase(){
+  const prox = (faseAtual + 1) % fases.length;
+  document.getElementById('faseSelect').value = prox;
+  carregar(prox);
+}
+
+function reiniciarResposta(){
+  document.getElementById('resposta').value = '';
+  document.getElementById('feedback').textContent = '';
+  document.getElementById('feedback').className = 'feedback';
+}
+
+function render(){
+  document.getElementById('faseTitulo').textContent = fases[faseAtual].nome;
+  document.getElementById('operacaoPill').textContent = 'Operação: ' + fases[faseAtual].op;
+  document.getElementById('nivelPill').textContent = 'Nível: ' + fases[faseAtual].nivel;
+  document.getElementById('tentativasPill').textContent = 'Tentativas: ' + tentativas;
+  document.getElementById('equacoes').innerHTML = puzzle.lines.map(l=>`<div class="eq">${l}</div>`).join('');
+  document.getElementById('pergunta').innerHTML = puzzle.question;
+  renderSapatos(false);
+}
+
+function renderSapatos(showValues){
+  const box = document.getElementById('sapatos');
+  box.innerHTML = sapatosBase.map(s=>{
+    const v = showValues ? puzzle.values[s.id] : '???';
+    return `<div class="shoeCard">${s.draw()}<div class="shoeName">${s.nome}</div><div class="shoeValue">${v}</div></div>`;
+  }).join('');
+}
+
+function conferir(){
+  tentativas++;
+  document.getElementById('tentativasPill').textContent = 'Tentativas: ' + tentativas;
+  const valor = Number(document.getElementById('resposta').value);
+  const fb = document.getElementById('feedback');
+  if(Number.isNaN(valor)){
+    fb.textContent = 'Digite um número.';
+    fb.className = 'feedback bad';
+    return;
+  }
+  if(valor === puzzle.answer){
+    fb.textContent = 'Parabéns. Resposta correta.';
+    fb.className = 'feedback ok';
+    renderSapatos(true);
+    abrirCert();
+  }else{
+    fb.textContent = 'Ainda não. Tente ligar melhor as pistas.';
+    fb.className = 'feedback bad';
+  }
+}
+
+function dica(){
+  const fb = document.getElementById('feedback');
+  fb.textContent = puzzle.tip;
+  fb.className = 'feedback';
+}
+
+function abrirCert(){
+  document.getElementById('certNome').textContent = document.getElementById('nomeAluno').value.trim() || 'Aluno(a)';
+  document.getElementById('certTurma').textContent = document.getElementById('turmaAluno').value.trim() || 'Turma não informada';
+  document.getElementById('certFase').textContent = fases[faseAtual].nome;
+  document.getElementById('certData').textContent = 'Emitido em ' + new Date().toLocaleDateString('pt-BR');
+  document.getElementById('certOverlay').classList.add('show');
+}
+
+function fecharCert(){
+  document.getElementById('certOverlay').classList.remove('show');
+}
+
+function randInt(min,max){ return Math.floor(Math.random()*(max-min+1))+min; }
+function icon(id){ return sapatosBase.find(s=>s.id===id).draw(); }
+function shuffled(a){ return [...a].sort(()=>Math.random()-0.5); }
+
+function freshValues(){
+  const ids = shuffled(sapatosBase.map(s=>s.id));
+  const values = {};
+  ids.forEach((id,idx)=> values[id] = idx + randInt(2,7));
+  return values;
+}
+
+/* ========= FASES INTERLIGADAS ========= */
+/* Em cada fase:
+   1) a primeira pista descobre um sapato
+   2) a segunda depende da primeira
+   3) a terceira depende da segunda
+   4) a pergunta final depende da cadeia toda */
+
+function buildAdd(){
+  const ids = shuffled(sapatosBase.map(s=>s.id));
+  const [a,b,c,d,e,f] = ids;
+  const values = freshValues();
+  values[a] = randInt(4,12);
+  values[b] = randInt(5,14);
+  values[c] = randInt(6,15);
+  values[d] = randInt(3,9);
+  values[e] = randInt(7,16);
+  values[f] = randInt(2,8);
+
+  return {
+    values,
+    lines:[
+      `${icon(a)} + ${icon(a)} = ${values[a] * 2}`,
+      `${icon(a)} + ${icon(b)} = ${values[a] + values[b]}`,
+      `${icon(b)} + ${icon(c)} = ${values[b] + values[c]}`,
+      `${icon(c)} + ${icon(d)} = ${values[c] + values[d]}`
+    ],
+    question:`${icon(d)} = ?`,
+    answer:values[d],
+    tip:'Comece pela conta com dois sapatos iguais. Depois vá substituindo o valor descoberto nas linhas seguintes.'
+  };
+}
+
+function buildSub(){
+  const ids = shuffled(sapatosBase.map(s=>s.id));
+  const [a,b,c,d,e,f] = ids;
+  const values = freshValues();
+  values[a] = randInt(8,16);
+  values[b] = randInt(3,7);
+  values[c] = randInt(2,6);
+  values[d] = randInt(4,9);
+  values[e] = randInt(5,11);
+  values[f] = randInt(2,5);
+
+  return {
+    values,
+    lines:[
+      `${icon(a)} - ${icon(b)} = ${values[a] - values[b]}`,
+      `${icon(b)} + ${icon(b)} = ${values[b] * 2}`,
+      `${icon(a)} - ${icon(c)} = ${values[a] - values[c]}`,
+      `${icon(c)} - ${icon(d)} = ${values[c] - values[d]}`
+    ],
+    question:`${icon(d)} = ?`,
+    answer:values[d],
+    tip:'Ache primeiro o sapato repetido. Depois descubra o sapato grande e vá descendo pela cadeia.'
+  };
+}
+
+function buildMul(){
+  const ids = shuffled(sapatosBase.map(s=>s.id));
+  const [a,b,c,d,e,f] = ids;
+  const values = freshValues();
+  values[a] = randInt(2,5);
+  values[b] = randInt(2,6);
+  values[c] = randInt(2,5);
+  values[d] = randInt(2,6);
+  values[e] = randInt(2,5);
+  values[f] = randInt(2,6);
+
+  return {
+    values,
+    lines:[
+      `${icon(a)} × ${icon(a)} = ${values[a] * values[a]}`,
+      `${icon(a)} × ${icon(b)} = ${values[a] * values[b]}`,
+      `${icon(b)} × ${icon(c)} = ${values[b] * values[c]}`,
+      `${icon(c)} × ${icon(d)} = ${values[c] * values[d]}`
+    ],
+    question:`${icon(d)} = ?`,
+    answer:values[d],
+    tip:'Quando um sapato aparece multiplicado por ele mesmo, descubra ele primeiro. Depois siga a corrente.'
+  };
+}
+
+function buildDiv(){
+  const ids = shuffled(sapatosBase.map(s=>s.id));
+  const [a,b,c,d,e,f] = ids;
+  const values = freshValues();
+  values[a] = randInt(2,4);
+  values[b] = randInt(2,5);
+  values[c] = randInt(2,5);
+  values[d] = randInt(2,6);
+  values[e] = randInt(2,5);
+  values[f] = randInt(2,4);
+
+  const ab = values[a] * values[b];
+  const bc = values[b] * values[c];
+  const cd = values[c] * values[d];
+
+  return {
+    values,
+    lines:[
+      `${icon(a)} + ${icon(a)} = ${values[a] * 2}`,
+      `${ab} ÷ ${icon(a)} = ${icon(b)}`,
+      `${bc} ÷ ${icon(b)} = ${icon(c)}`,
+      `${cd} ÷ ${icon(c)} = ${icon(d)}`
+    ],
+    question:`${icon(d)} = ?`,
+    answer:values[d],
+    tip:'Primeiro descubra o valor do sapato igual. Depois use esse valor como divisor para encontrar o próximo.'
+  };
+}
+
+function buildPow(){
+  const ids = shuffled(sapatosBase.map(s=>s.id));
+  const [a,b,c,d,e,f] = ids;
+  const values = freshValues();
+  values[a] = randInt(2,5);
+  values[b] = randInt(2,6);
+  values[c] = randInt(2,5);
+  values[d] = randInt(2,6);
+  values[e] = randInt(2,5);
+  values[f] = randInt(2,6);
+
+  return {
+    values,
+    lines:[
+      `${icon(a)}² = ${values[a] ** 2}`,
+      `${icon(a)} + ${icon(b)} = ${values[a] + values[b]}`,
+      `${icon(b)}² = ${values[b] ** 2}`,
+      `${icon(b)} + ${icon(c)} = ${values[b] + values[c]}`
+    ],
+    question:`${icon(c)} = ?`,
+    answer:values[c],
+    tip:'A potência serve para revelar um sapato primeiro. Depois você usa esse valor na soma seguinte.'
+  };
+}
+
+function buildRoot(){
+  const ids = shuffled(sapatosBase.map(s=>s.id));
+  const [a,b,c,d,e,f] = ids;
+  const values = freshValues();
+  values[a] = randInt(2,6);
+  values[b] = randInt(2,7);
+  values[c] = randInt(2,6);
+  values[d] = randInt(2,7);
+  values[e] = randInt(2,6);
+  values[f] = randInt(2,7);
+
+  return {
+    values,
+    lines:[
+      `√${values[a] ** 2} = ${icon(a)}`,
+      `${icon(a)} + ${icon(b)} = ${values[a] + values[b]}`,
+      `√${values[b] ** 2} = ${icon(b)}`,
+      `${icon(b)} + ${icon(c)} = ${values[b] + values[c]}`
+    ],
+    question:`${icon(c)} = ?`,
+    answer:values[c],
+    tip:'Na raiz quadrada, descubra primeiro o número escondido. Depois use esse valor para achar o próximo sapato.'
+  };
+}
+
+/* ========= SVG ========= */
+function svgSneaker(color){
+  return `<svg class="sicon" viewBox="0 0 140 90">
+    <path d="M10 60 L38 28 L72 36 L94 18 L111 35 L132 52 L129 69 L14 69 Z" fill="${color}" stroke="#111" stroke-width="4"/>
+    <path d="M16 69 H130" stroke="#fff" stroke-width="6"/>
+    <path d="M54 38 L70 47 M62 33 L80 43 M73 29 L90 39 M84 25 L100 35" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="112" cy="56" r="5" fill="#fff"/>
+  </svg>`;
+}
+function svgHeel(color){
+  return `<svg class="sicon" viewBox="0 0 140 90">
+    <path d="M18 55 C35 18, 60 12, 84 24 C92 28, 100 40, 110 56 L124 60 L116 70 L62 70 C48 70, 35 66, 18 55 Z" fill="${color}" stroke="#111" stroke-width="4"/>
+    <path d="M93 54 L98 83 L114 83 L113 58" fill="${color}" stroke="#111" stroke-width="4"/>
+  </svg>`;
+}
+function svgOxford(color){
+  return `<svg class="sicon" viewBox="0 0 140 90">
+    <path d="M10 60 C28 41, 42 34, 65 34 L94 35 L122 53 L128 69 L18 69 Z" fill="${color}" stroke="#111" stroke-width="4"/>
+    <path d="M47 37 L71 60" stroke="#f7e0b5" stroke-width="22"/>
+    <path d="M39 42 L58 50 M46 37 L65 46" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+    <path d="M10 69 H129" stroke="#fff" stroke-width="6"/>
+  </svg>`;
+}
+function svgEspadrille(color){
+  return `<svg class="sicon" viewBox="0 0 140 90">
+    <path d="M12 58 C30 41, 46 35, 72 35 H102 L128 51 L127 68 H14 Z" fill="${color}" stroke="#111" stroke-width="4"/>
+    <path d="M14 68 H127" stroke="#f2c66d" stroke-width="7"/>
+    <path d="M98 35 L88 68" stroke="#fff" stroke-width="4"/>
+  </svg>`;
+}
+function svgLoafer(color){
+  return `<svg class="sicon" viewBox="0 0 140 90">
+    <path d="M16 57 C28 39, 52 30, 90 34 C104 35, 118 46, 123 58 L116 70 H24 Z" fill="${color}" stroke="#111" stroke-width="4"/>
+    <path d="M52 44 H92" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+    <path d="M25 70 H115" stroke="#d7f6ef" stroke-width="6"/>
+  </svg>`;
+}
+function svgBoot(color){
+  return `<svg class="sicon" viewBox="0 0 140 90">
+    <path d="M40 16 H77 V48 L117 53 L126 68 H18 L24 52 H40 Z" fill="${color}" stroke="#111" stroke-width="4"/>
+    <path d="M18 68 H127" stroke="#fff4d5" stroke-width="7"/>
+    <path d="M46 24 H69 M46 34 H69 M46 44 H69" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+  </svg>`;
+}
+
+init();
+</script>
+</body>
+</html>
